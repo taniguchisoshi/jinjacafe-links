@@ -191,7 +191,7 @@
 
     .featured {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       margin: -3px 0 12px;
     }
@@ -211,6 +211,8 @@
     }
 
     .featured .button::after { margin-left: 6px; }
+
+    .featured .button:only-child { min-height: 56px; }
 
     .info {
       margin-top: 42px;
@@ -260,7 +262,6 @@
     <nav class="links" aria-label="公式リンク">
       <a class="button primary" href="https://jinjacafe.base.shop" target="_blank" rel="noopener">オンライン授与所</a>
       <div class="featured">
-        <a class="button" href="https://jinjacafe.base.shop/items/168840041" target="_blank" rel="noopener">願い傘御朱印（12/16限定）</a>
         <a class="button" href="https://jinjacafe.base.shop/items/168839818" target="_blank" rel="noopener">切り絵御朱印「猫のあしあと」</a>
       </div>
       <a class="button" href="https://tri-line.ex-pa.jp/LR/EQP9pJ" target="_blank" rel="noopener">公式LINE 友だち追加</a>
