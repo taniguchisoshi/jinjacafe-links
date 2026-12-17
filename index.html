@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>神社カフェ 薩摩瀬神宮店｜公式リンク</title>
-  <meta name="description" content="神社カフェ 薩摩瀬神宮店の公式リンク集。オンライン授与所、SNS、Googleマップ、口コミはこちらから。">
+  <title>神社カフェ 薩摩瀬神宮店</title>
   <style>
     :root {
-      --vermilion: #E43426;
+      --vermilion: #e43426;
       --vermilion-dark: #b9271d;
       --ink: #332d29;
       --muted: #736a63;
       --paper: #fffdf8;
       --line: #e8dfd4;
+      --wash: #f7f1e8;
     }
 
     * { box-sizing: border-box; }
@@ -20,6 +20,7 @@
     html {
       overflow-x: hidden;
       background: #f1ede5;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -30,12 +31,13 @@
         linear-gradient(rgba(255, 253, 248, .94), rgba(255, 253, 248, .94)),
         repeating-linear-gradient(90deg, transparent 0, transparent 5px, rgba(85, 65, 45, .025) 6px);
       font-family: "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", serif;
-      line-height: 1.7;
+      line-height: 1.8;
       -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
     }
 
     main {
-      width: min(100%, 560px);
+      width: min(100%, 620px);
       min-height: 100vh;
       margin: 0 auto;
       padding: 52px 22px 44px;
@@ -60,7 +62,6 @@
       font-size: clamp(1.3rem, 5.3vw, 1.7rem);
       font-weight: 600;
       letter-spacing: .09em;
-      overflow-wrap: anywhere;
     }
 
     .ornament {
@@ -72,8 +73,7 @@
       color: var(--vermilion);
     }
 
-    .ornament::before,
-    .ornament::after {
+    .ornament::before, .ornament::after {
       content: "";
       flex: 1;
       height: 1px;
@@ -87,14 +87,14 @@
       transform: rotate(45deg);
     }
 
-    .links { display: grid; gap: 13px; }
-
     a { color: inherit; }
+    .links { display: grid; gap: 13px; }
 
     .button {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-width: 0;
       min-height: 60px;
       padding: 14px 19px;
       border: 1px solid var(--line);
@@ -107,27 +107,20 @@
       letter-spacing: .035em;
       text-decoration: none;
       box-shadow: 0 3px 12px rgba(61, 47, 34, .05);
-      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      overflow-wrap: anywhere;
     }
 
     .button::after {
       content: ">";
+      flex: 0 0 auto;
       margin-left: 14px;
       color: var(--vermilion);
       font-size: .9rem;
     }
 
-    .button:focus-visible {
+    .button:focus-visible, .sns-links a:focus-visible {
       outline: 3px solid rgba(228, 52, 38, .28);
       outline-offset: 3px;
-    }
-
-    @media (hover: hover) {
-      .button:hover {
-        border-color: #d6c5b6;
-        box-shadow: 0 6px 18px rgba(61, 47, 34, .1);
-        transform: translateY(-1px);
-      }
     }
 
     .primary {
@@ -141,8 +134,25 @@
       box-shadow: 0 7px 18px rgba(228, 52, 38, .2);
     }
 
-
     .primary::after { color: #fff; }
+
+    .featured {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: -3px 0 12px;
+    }
+
+    .featured .button {
+      min-height: 68px;
+      padding: 11px 12px;
+      color: var(--vermilion-dark);
+      font-family: inherit;
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+
+    .featured .button::after { margin-left: 6px; }
 
     .sns {
       padding: 14px 19px 16px;
@@ -153,20 +163,8 @@
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
     }
 
-    .sns-label {
-      margin: 0 0 10px;
-      color: var(--ink);
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: .035em;
-    }
-
-    .sns-links {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .sns-label { margin: 0 0 10px; font-weight: 600; }
+    .sns-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .sns-links a {
       display: flex;
       align-items: center;
@@ -177,84 +175,138 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       color: var(--vermilion-dark);
-      font-size: .86rem;
+      font-size: .82rem;
       font-weight: 600;
-      letter-spacing: .02em;
+      line-height: 1.35;
+      text-align: center;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
 
-    .sns-links a:focus-visible {
-      outline: 3px solid rgba(228, 52, 38, .28);
-      outline-offset: 2px;
-    }
-
-    .featured {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin: -3px 0 12px;
-    }
-
-    .featured .button {
-      align-items: center;
-      min-width: 0;
-      min-height: 68px;
-      padding: 11px 12px;
-      color: var(--vermilion-dark);
-      font-family: inherit;
-      font-size: .78rem;
-      font-weight: 600;
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-      white-space: normal;
-    }
-
-    .featured .button::after { margin-left: 6px; }
-
-    .featured .button:only-child { min-height: 56px; }
-
-    .info {
-      margin-top: 42px;
-      padding: 25px 4px 0;
+    section {
+      margin-top: 58px;
+      padding-top: 30px;
       border-top: 1px solid var(--line);
-      text-align: center;
-      font-size: .88rem;
-      color: var(--muted);
     }
 
-    .info p {
-      margin: 5px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .info a {
-      color: var(--vermilion-dark);
-      text-underline-offset: 3px;
-    }
-
-    .closing {
-      margin: 28px 0 0;
+    h2 {
+      margin: 0 0 25px;
       color: var(--ink);
-      font-size: .95rem;
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-align: center;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin: 12px auto 0;
+      background: var(--vermilion);
+    }
+
+    h3 {
+      margin: 27px 0 11px;
+      padding-left: 11px;
+      border-left: 3px solid var(--vermilion);
+      font-size: 1.05rem;
       letter-spacing: .08em;
     }
 
-    @media (max-width: 370px) {
+    p { margin: 10px 0; }
+    ul { margin: 0; padding-left: 1.3em; }
+    li { margin: 9px 0; padding-left: .15em; }
+
+    .map { margin: 18px 0 14px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); aspect-ratio: 4 / 3; }
+    .map iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .calendar {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 20px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .hours {
+      padding: 16px;
+      border-radius: 6px;
+      background: var(--wash);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .note { color: var(--muted); font-size: .88rem; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin: 23px 0;
+    }
+
+    .photo-placeholder {
+      aspect-ratio: 1 / 1;
+      border: 1px solid #d8cabb;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fff 0 49.5%, var(--wash) 50% 100%);
+    }
+
+    .deity {
+      margin: 20px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--vermilion);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--vermilion-dark);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .deity span { display: block; color: var(--ink); font-size: .86rem; font-weight: 400; }
+
+    .section-button { margin-top: 22px; }
+
+    footer {
+      margin-top: 58px;
+      padding: 30px 4px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .phone {
+      display: inline-block;
+      color: var(--vermilion-dark);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-underline-offset: 4px;
+    }
+
+    .phone-note { margin-top: 1px; color: var(--muted); font-size: .74rem; }
+
+    @media (hover: hover) {
+      .button:hover { border-color: #d6c5b6; box-shadow: 0 6px 18px rgba(61, 47, 34, .1); transform: translateY(-1px); }
+    }
+
+    @media (max-width: 390px) {
       main { padding-inline: 16px; }
       .featured { grid-template-columns: 1fr; }
       .featured .button { min-height: 58px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .button { transition: none; }
+      .button { padding-inline: 15px; }
+      .sns { padding-inline: 12px; }
+      .sns-links { gap: 5px; }
+      .sns-links a { font-size: .75rem; }
+      .hours { padding-inline: 12px; }
     }
   </style>
 </head>
 <body>
   <main>
     <header class="header">
-      <img class="logo" src="logo.png" alt="神社カフェ 薩摩瀬神宮店 ロゴ" width="116" height="116">
+      <img class="logo" src="logo.png" alt="神社カフェ 薩摩瀬神宮店" width="116" height="116">
       <h1>神社カフェ 薩摩瀬神宮店</h1>
       <div class="ornament" aria-hidden="true"><span></span></div>
     </header>
@@ -278,11 +330,51 @@
       <a class="button" href="https://g.page/r/CUszzYr2PWiMECE/review" target="_blank" rel="noopener">口コミを書く</a>
     </nav>
 
-    <footer class="info">
+    <section>
+      <h2>営業日</h2>
+      <p class="hours">営業日：土日祝日</p>
+      <p class="hours">営業時間 10:00~16:00<br>ラストオーダー 15:00<br>平日・夜は予約制</p>
+    </section>
+
+    <section>
+      <h2>メニュー</h2>
+      <p>お食事・デザート・ドリンク・お酒をお楽しみいただけます。</p>
+    </section>
+
+    <section>
+      <h2>薩摩瀬神宮について</h2>
+      <p>読み：さつまぜじんぐう。通称「高千穂さん」（たかっちょさん）</p>
+      <div class="deity">ご祭神　瓊瓊杵尊（高千穂大明神）<span>読み：ににぎのみこと／たかちほだいみょうじん</span></div>
+      <ul>
+        <li>球磨川のほとりに鎮座。神宮の鳥居越しに西瀬橋（夏目友人帳のモデル地）が見える</li>
+        <li>2020年の球磨川氾濫で約2メートル浸水。柱に浸水のあとが残る</li>
+        <li>宮司は青井阿蘇神社の宮司が兼務</li>
+        <li>参拝料なし・境内はいつでもお参りできる・トイレは参拝の方も使える（水洗）</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>お知らせ</h2>
+      <ul>
+        <li>12月31日 神社カフェナイト（年越し）：昼も営業、夜は18時から1月1日朝8時まで通しで営業</li>
+        <li>1月1日 2027年限定御朱印の頒布開始（限定200枚）</li>
+        <li>雨の日はゆめマートの駐車場をご利用ください（ゆめマートさんがご協力くださいました。歩いて約5分）</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>アクセス</h2>
       <p>熊本県人吉市上薩摩瀬町334 薩摩瀬神宮の境内</p>
-      <p>営業 土日祝（平日は予約で営業）</p>
-      <p>電話 <a href="tel:09076110393">090-7611-0393</a></p>
-      <p class="closing">ご参拝をお待ちしております</p>
+      <p>人吉球磨スマートICから車で約7分（4.2km）／人吉温泉駅からレンタサイクルで約7分（2km）</p>
+      <p>駐車場：村口米穀店さんの駐車場（約10台）。雨の日はゆめマートの駐車場</p>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=%E8%96%A9%E6%91%A9%E7%80%AC%E7%A5%9E%E5%AE%AE%20%E7%86%8A%E6%9C%AC%E7%9C%8C%E4%BA%BA%E5%90%89%E5%B8%82%E4%B8%8A%E8%96%A9%E6%91%A9%E7%80%AC%E7%94%BA334&amp;z=16&amp;output=embed" title="薩摩瀬神宮の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <a class="button section-button" href="https://www.google.com/maps?cid=10117404691987772235" target="_blank" rel="noopener">Googleマップ</a>
+    </section>
+
+    <footer>
+      <h2>電話</h2>
+      <a class="phone" href="tel:09076110393">090-7611-0393</a>
+      <p class="phone-note">営業のお電話はお断りしています</p>
     </footer>
   </main>
 </body>
